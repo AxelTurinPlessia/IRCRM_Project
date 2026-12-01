@@ -485,8 +485,8 @@ Setting $b=0$ in the solution from part~\ref{subsec:3a} gives $\tilde r(t)=e^{\b
 \]
 For continuous $b$, we can derive $\phi(t)$'s derivative, which gives us the relionship between $b$ and $\phi$:
 \[
-\phi'(t)=e^{\beta t} \big(\int_0^t e^{-\beta s}b(s)\,ds\big)'+(e^{\beta t})'\int_0^t e^{-\beta s}b(s)\,ds,
-=b(t)+\int_0^t \beta e^{\beta(t-s)}b(s)\,ds
+\phi'(t)=e^{\beta t} \frac{d}{dt}\int_0^t e^{-\beta s}b(s)\,ds+\frac{de^{\beta t}}{dt}\int_0^t e^{-\beta s}b(s)\,ds
+=b(t)+\beta\int_0^t e^{\beta(t-s)}b(s)\,ds
         =b(t)+\beta\phi(t).
 \]
 Thus each $b$ determines a unique shift through the integral above. Conversely, for a continuously differentiable shift with $\phi(0)=0$, we can show that $b(t)=\phi'(t)-\beta\phi(t)$. Indeed, adding $d\phi(t)=\phi'(t)\,dt$ to the Vasicek dynamics gives:
@@ -532,15 +532,22 @@ If Hull-White fits $f_0$ at every maturity, substituting $f(0,T)=f_0(T)$ and sol
 \[
 \phi(T)=f_0(T)-\tilde f(0,T),\qquad T\geq 0.
 \]
-Conversely, if we choose this shift. Since $\tilde P(0,0)=1$, the Vasicek log price equals minus the integral of its forward rate. Substituting both expressions gives
+Conversely, suppose we choose the shift
+\(\phi(s)=f_0(s)-\tilde f(0,s)\).
+Since $\tilde P(0,0)=1$ and
+$\tilde f(0,T)=-\partial_T\log\tilde P(0,T)$, we have
+$\log\tilde P(0,T)=-\int_0^T\tilde f(0,s)\,ds$.
+Substituting this identity and the chosen shift into the
+bond-price formula gives
 \begin{align*}
 \log P(0,T)
   &=-\int_0^T\bigl(f_0(s)-\tilde f(0,s)\bigr)\,ds
     -\int_0^T\tilde f(0,s)\,ds \\
   &=-\int_0^T f_0(s)\,ds.
 \end{align*}
-The negative maturity derivative is $f_0(T)$, which proves sufficiency. \\
-In the Hull-White diffusion on slide~195, a continuous drift function $b$ gives a continuous shift by the integral in part~\ref{subsec:3b}. The log-linear discount curve in Figure~\ref{fig:bootstrap-curves} has a forward curve with jumps. An exact fit to this curve uses the general deterministic shift on slides~196-197. Taking right-hand forwards at the interior knots, each jump in $f_0$ gives an equal jump in $\phi$ because the Vasicek forward is continuous. The shifted rate $r=\tilde r+\phi$ follows the diffusion equation between knots and jumps by that amount at the knot. The integrated bond-price formula holds at every maturity.
+
+Taking the negative derivative with respect to maturity gives
+\(f(0,T)=-\partial_T\log P(0,T)=f_0(T)\), which proves sufficiency.
 
 \section{Calibrating a short-rate model and pricing a cap}
 
