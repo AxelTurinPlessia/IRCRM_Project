@@ -1,8 +1,8 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=1.8cm]{geometry}
-\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,float}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,float, bbm}
 \renewcommand{\thesubsection}{(\alph{subsection})}
-\hypersetup{colorlinks=true,urlcolor=blue}
+\hypersetup{colorlinks=true,urlcolor=blue, linkcolor=black}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \graphicspath{{figures/}}
@@ -66,7 +66,7 @@ Let \(U_0=t_0\), and let \(U_1,\ldots,U_{30}\) be the annual
 OIS payment dates from the course schedule. We obtain the first
 payment discount factor \(P(t_0,U_1)\) by interpolating simple
 ACT/360 spot rates between the two SR3 maturities that bracket
-\(U_1\). Part~\ref{subsec:1e} gives the calculation.
+\(U_1\). Part 1\ref{subsec:1e} gives the calculation.
 
 For a spot-starting OIS maturing at \(U_n\), write
 \(\alpha_i=\alpha(U_{i-1},U_i)\) and let \(K_n\) be the par
@@ -102,7 +102,7 @@ accrual period \([A,B)\) is
 We convert this rate back to the original quote convention:
 \(100\widehat r(A,B)\) for overnight SOFR and \(100(1-\widehat r(A,B))\)
 for SR1 and SR3. We retain the modified August SR1 accrual period
-and the futures assumptions used in part~\ref{subsec:1a}.
+and the futures assumptions used in part 1\ref{subsec:1a}.
 
 For an OIS maturing at \(U_n\), we recover the par fixed rate by
 dividing the present value of the floating leg by the fixed-leg
@@ -191,7 +191,7 @@ y(t_0,T_i)=-\frac{\log P(t_0,T_i)}{\delta(t_0,T_i)}.
 
 \subsection{Interpolated discount, spot, and forward curves}\label{subsec:1d}
 
-We use the ten discount factors from part~\ref{subsec:1c} and the spot
+We use the ten discount factors from part 1\ref{subsec:1c} and the spot
 normalization \(P(t_0,t_0)=1\). Let \(\tau=\delta(t_0,T)\) denote
 time to maturity under ACT/365. Between consecutive nodes with
 times \(\tau_i\) and \(\tau_{i+1}\), we interpolate the log
@@ -220,7 +220,7 @@ at the interpolation nodes.
 
 Figure~\ref{fig:bootstrap-curves} shows the discount curve and
 the two rate curves. The crosses mark the ten discount factors
-from part~\ref{subsec:1c}. The final cross is at \(30.0274\) ACT/365 years,
+from part 1\ref{subsec:1c}. The final cross is at \(30.0274\) ACT/365 years,
 so the discount line extends to that node beyond the 30-year grid.
 
 \begin{figure}[H]
@@ -336,7 +336,7 @@ calibration should be interpreted over the observed maturity range.
 
 We evaluate the calibrated discount curves at each instrument's
 reset and payment dates and apply the pricing formulas from
-part~\ref{subsec:1b}. We use ACT/365 to evaluate the model curves
+part 1\ref{subsec:1b}. We use ACT/365 to evaluate the model curves
 and ACT/360 for the contractual accrual fractions. We compute
 signed quote errors in basis points before rounding and highlight
 the largest absolute error for each model in bold.
@@ -409,7 +409,7 @@ The NS expression consists of the first three terms.
 The spot curves show a similar overall pattern. They rise
 through most of the maturity range and ease slightly at the long
 end. NSS follows the sharp initial rise more closely, consistent
-with its smaller yield fitting error in part~\ref{subsec:2a}.
+with its smaller yield fitting error in part 2\ref{subsec:2a}.
 
 The forward curves show larger differences. The bootstrap forward
 rate is constant within each interpolation interval and jumps at
@@ -473,12 +473,12 @@ Since $\beta<0$, the effect of a shock at time $s$ decays as $t-s$ increases.
 
 \subsection{The deterministic shift of the Vasicek rate}\label{subsec:3b}
 
-Using the same Brownian motion and initial rate as in part~\ref{subsec:3a}, we define the Vasicek rate $\tilde r$ by
+Using the same Brownian motion and initial rate as in part 3\ref{subsec:3a}, we define the Vasicek rate $\tilde r$ by
 \[
 d\tilde r(t)=\beta\tilde r(t)\,dt+\sigma\,dW^*(t),
 \qquad \tilde r(0)=r(0).
 \]
-Setting $b=0$ in the solution from part~\ref{subsec:3a} gives $\tilde r(t)=e^{\beta t}r(0)+\sigma\int_0^t e^{\beta(t-s)}\,dW^*(s)$. When we subtract the two rates, their initial-value terms and their stochastic integrals cancel. The remaining integral gives the deterministic shift
+Setting $b=0$ in the solution from part 3\ref{subsec:3a} gives $\tilde r(t)=e^{\beta t}r(0)+\sigma\int_0^t e^{\beta(t-s)}\,dW^*(s)$. When we subtract the two rates, their initial-value terms and their stochastic integrals cancel. The remaining integral gives the deterministic shift
 \[
 \phi(t)=r(t)-\tilde r(t)=\int_0^t e^{\beta(t-s)}b(s)\,ds=e^{\beta t}\int_0^t e^{-\beta s}b(s)\,ds,
 \qquad \phi(0)=0.
@@ -518,7 +518,7 @@ The remaining expectation is the Vasicek price $\tilde P(t,T)$ because it discou
 
 \subsection{Fitting the initial forward curve}\label{subsec:3d}
 
-Let $f_0(T)$ denote the initial instantaneous forward rate to be fitted at maturity $T$. Let $f(0,T)$ and $\tilde f(0,T)$ denote the corresponding Hull-White and Vasicek forward rates. Taking logarithms of the bond-price identity in part~\ref{subsec:3c} at $t=0$ gives
+Let $f_0(T)$ denote the initial instantaneous forward rate to be fitted at maturity $T$. Let $f(0,T)$ and $\tilde f(0,T)$ denote the corresponding Hull-White and Vasicek forward rates. Taking logarithms of the bond-price identity in part 3\ref{subsec:3c} at $t=0$ gives
 \[
 \log P(0,T)=-\int_0^T\phi(s)\,ds+\log\tilde P(0,T).
 \]
@@ -551,14 +551,518 @@ Taking the negative derivative with respect to maturity gives
 
 \section{Calibrating a short-rate model and pricing a cap}
 
-\subsection{}
-\subsection{}
-\subsection{}
-\subsection{}
-\subsection{}
-\subsection{}
-\subsection{}
-\subsection{}
-\subsection{}
+\subsection{Initial short rate}
+\label{subsec:4a}
+
+By part 3\ref{subsec:3d}, the shift that fits the initial forward
+curve is \(\phi(T)=f_0(T)-\tilde f(0,T)\). At the origin, the
+Vasicek instantaneous forward rate equals its initial short rate,
+\(\tilde f(0,0)=\tilde r(0)\). Thus, to impose \(\phi(0)=0\), we set
+\[
+\tilde r(0)=f_0(0^+).
+\]
+
+Let \(T_1=1/365\) be the first maturity in ACT/365 years,
+corresponding to 20 August 2026. The log of the bootstrapped
+discount factor is linear between the spot node
+\(P_{\mathrm{boot}}(0,0)=1\) and the overnight node. The initial
+instantaneous forward rate is the negative slope on that segment:
+\[
+f_0(0^+)
+  = -\frac{\log P_{\mathrm{boot}}(0,T_1)}{T_1}
+  = 365\log\left(1+0.0362\times\frac{1}{360}\right)
+  \approx 3.6701\%.
+\]
+Therefore, we initialize the Vasicek rate at
+\(\tilde r(0)=3.6701\%\). The overnight quote is applied using
+simple ACT/360 accrual, while the resulting short rate is
+expressed on a continuously compounded ACT/365 basis.
+
+\subsection{Exact fit to the initial curve}
+\label{subsec:4b}
+
+We choose the deterministic shift
+\(\phi(s)=f_0(s)-\tilde f(0,s)\). By part 3\ref{subsec:3d},
+\[
+\log P(0,T)
+  = -\int_0^T \phi(s)\,ds + \log\tilde P(0,T)
+  = -\int_0^T f_0(s)\,ds
+  = \log P_{\mathrm{boot}}(0,T).
+\]
+Thus the model reproduces the interpolated discount factor at
+every maturity in the bootstrap domain. Between knots, taking
+the negative maturity derivative gives \(f(0,T)=f_0(T)\).
+At an interior knot, the log discount curve has different
+left and right slopes, so we use the right-hand derivative to
+define the forward rate. The discount-factor identity still
+holds at the knot.
+
+For the numerical check, we compute the Vasicek bond price
+with the initial rate from part 4\ref{subsec:4a}, \(\beta=-0.25\), and
+\(\sigma=0.01\). We then integrate the shift, splitting the
+integral at the bootstrap knots, and reconstruct
+\(P(0,T)=\tilde P(0,T)\exp[-\int_0^T\phi(s)\,ds]\).
+
+\begin{table}[H]
+  \centering
+  \caption{Selected maturities from the initial curve fit check.}
+  \vspace{4pt}
+  \begin{tabular}{rrr}
+    \toprule
+    \(T\) (ACT/365 years) & \(P_{\mathrm{boot}}(0,T)\) & \(P(0,T)\) \\
+    \midrule
+     0.5014 & 0.9804 & 0.9804 \\
+     5.0027 & 0.8179 & 0.8179 \\
+    12.5096 & 0.5818 & 0.5818 \\
+    30.0274 & 0.2674 & 0.2674 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Across all knots and interval midpoints, the maximum absolute
+discount-factor difference was \(1.11\times10^{-16}\).
+The forward rates also agreed to numerical precision wherever
+the right-hand derivative was defined.
+
+\subsection{Using an NS or NSS initial curve}
+\label{subsec:4c}
+
+If we use the NS or NSS forward curve as the target \(f_0\),
+we keep \(\beta=-0.25\) and \(\sigma=0.01\) and apply the
+same calibration rule,
+\[
+\tilde r(0)=f_0(0^+), \qquad
+\phi(T)=f_0(T)-\tilde f(0,T).
+\]
+For both parametric curves, the initial forward rate is
+\(\beta_0+\beta_1\), where these are the fitted yield-curve
+coefficients. Using the full-precision estimates from Part 2\ref{subsec:2a},
+this gives \(\tilde r(0)=3.7872\%\) for NS and \(3.6685\%\)
+for NSS, compared with \(3.6701\%\) for the bootstrap.
+
+The NS and NSS forward curves are smooth, so the shift is
+differentiable and the drift adjustment
+\(b(T)=\phi'(T)-\beta\phi(T)\) is continuous. The resulting
+Hull--White model fits the chosen NS or NSS curve exactly at
+time zero. Its fit to the original bootstrap nodes therefore
+inherits the fitting errors of the chosen parametric curve.
+
+\subsection{Convexity adjustments for SR3 futures}
+\label{subsec:4d}
+
+Consider an SR3 contract with accrual dates \(S<T\), expressed
+as ACT/365 times from spot. Let \(\alpha=\alpha(S,T)\) be its
+ACT/360 accrual fraction and write \(X_U=\int_0^U r(u)\,du\).
+Under continuous compounding, the backward-looking rate
+over \([S,T]\) is \((e^{X_T-X_S}-1)/\alpha\). Its futures rate
+is the expectation under \(\mathbb Q\), while its forward rate
+is the expectation under the \(T\)-forward measure. In particular,
+\[
+1+\alpha F = \mathbb E^{\mathbb Q^T}[e^{X_T-X_S}]
+ = \frac{\mathbb E^{\mathbb Q}[e^{-X_T}e^{X_T-X_S}]}
+        {P(0,T)}
+ = \frac{P(0,S)}{P(0,T)}.
+\]
+
+Using the futures and forward expectations above, we obtain
+\begin{align*}
+\frac{1+\alpha F_{\mathrm{fut}}}{1+\alpha F}
+  &= \frac{\mathbb E^{\mathbb Q}[e^{X_T-X_S}]
+            \mathbb E^{\mathbb Q}[e^{-X_T}]}
+           {\mathbb E^{\mathbb Q}[e^{-X_S}]} \\
+  &= \exp \left(
+       \tfrac12\bigl[
+         \operatorname{Var}^{\mathbb Q}(X_T-X_S)
+         + \operatorname{Var}^{\mathbb Q}(X_T)
+         - \operatorname{Var}^{\mathbb Q}(X_S)
+       \bigr]\right) \\
+  &= \exp \bigl(
+       \operatorname{Cov}^{\mathbb Q}(X_T-X_S,X_T)
+     \bigr).
+\end{align*}
+The second equality uses the Gaussian exponential moment formula.
+The mean terms cancel because \((X_T-X_S)-X_T=-X_S\).
+The last equality follows by expanding the variance of
+\(X_S=X_T-(X_T-X_S)\).
+
+
+To compute this covariance, define
+\(B(v)=(e^{\beta v}-1)/\beta\). Integrating the stochastic term
+in the short-rate solution from Part 3\ref{subsec:3a} gives
+\[
+X_U-\mathbb E^{\mathbb Q}[X_U]
+  = \sigma\int_0^U B(U-u)\,dW^*(u).
+\]
+The deterministic shift does not contribute to the covariance.
+It follows that
+\[
+\begin{aligned}
+C(S,T)
+ &= \sigma^2\left[
+     \int_0^T B(T-u)^2\,du
+     -\int_0^S B(S-u)B(T-u)\,du
+   \right],\\
+F_{\mathrm{fut}}-F
+ &= \frac{P(0,S)}{\alpha P(0,T)}
+    \bigl(e^{C(S,T)}-1\bigr).
+\end{aligned}
+\]
+
+We use \(\beta=-0.25\), \(\sigma=0.01\), and the log-linear
+discount curve from Part 1\ref{subsec:1d}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Hull--White convexity adjustments for the SR3 contracts.}
+  \vspace{4pt}
+  \begin{tabular}{lrrr}
+    \toprule
+    Contract & Forward rate & Futures rate & Adjustment (bp) \\
+    \midrule
+    SR3 Sep-26 & 3.9050\% & 3.9054\% & 0.0401 \\
+    SR3 Dec-26 & 3.9050\% & 3.9064\% & 0.1372 \\
+    SR3 Mar-27 & 3.9050\% & 3.9078\% & 0.2750 \\
+    SR3 Jun-27 & 3.9265\% & 3.9309\% & 0.4456 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The first three forwards coincide because their accrual periods
+have equal length and lie within the same log-linear segment.
+The positive adjustments increase with maturity, but even the
+largest is below half a basis point. This supports the
+zero-adjustment approximation used in the Section 1 bootstrap.
+
+\subsection{At-the-money forward strike}
+\label{subsec:4e}
+
+Let \(\delta=1/4\). The cap covers 19 accrual periods
+\([T_{i-1},T_i]\), with \(T_0=0.25\) and \(T_{19}=5\).
+The ATM forward strike is the fixed rate \(\kappa\) that
+makes the corresponding forward-starting swap worth zero
+at time zero.
+
+For the forward-looking rate, the time-zero value of the
+floating coupon \(\delta L(T_{i-1},T_i)\) paid at \(T_i\)
+is \(P(0,T_{i-1})-P(0,T_i)\). The backward-looking coupon
+has the same value. Indeed,
+\[
+1+\delta R(T_{i-1},T_i)
+  = \exp\!\left(\int_{T_{i-1}}^{T_i}r(s)\,ds\right)
+\]
+is the value at \(T_i\) of one unit invested at \(T_{i-1}\)
+in the money-market account. This payoff is worth
+\(P(0,T_{i-1})\) at time zero. Subtracting the present
+value of one unit paid at \(T_i\) gives the same floating
+coupon value as in the forward-looking case.
+
+Summing the floating coupon values telescopes to
+\(P(0,T_0)-P(0,T_{19})\). Equating this to the fixed-leg
+value gives the common strike
+\[
+\kappa
+  = \frac{P(0,T_0)-P(0,T_{19})}
+         {\delta\displaystyle\sum_{i=1}^{19}P(0,T_i)}
+  \approx 4.0393\%.
+\]
+We evaluate the discount factors at the quarterly dates \(T_i\)
+by log-linear interpolation of the bootstrapped discount curve.
+
+\subsection{Caplets as bond options}
+\label{subsec:4f}
+
+Consider a caplet on the accrual period \([S,T]\), with
+\(S=T_{i-1}\), \(T=T_i\), accrual fraction \(\delta=1/4\),
+and strike \(\kappa\) from part 4\ref{subsec:4e}. We set \(K=1+\delta\kappa\).
+
+Forward-looking caplet:
+The rate \(L(S,T)\) is fixed at \(S\) and satisfies
+\(
+1+\delta L(S,T)=\frac{1}{P(S,T)}.
+\)
+The payoff at \(T\) is therefore
+\[
+\delta\bigl(L(S,T)-\kappa\bigr)^+
+  = \left(\frac{1}{P(S,T)}-K\right)^+.
+\]
+Since the payoff amount is already known at \(S\), its value
+at \(S\) is that amount multiplied by \(P(S,T)\). Using
+\(P(S,T)>0\), we obtain
+\[
+P(S,T)\left(\frac{1}{P(S,T)}-K\right)^+
+  = \bigl(1-K P(S,T)\bigr)^+
+  = K\left(\frac{1}{K}-P(S,T)\right)^+.
+\]
+This is \(K\) times the payoff of a put exercised at \(S\)
+on the zero-coupon bond maturing at \(T\), with strike \(1/K\).
+Under the \(S\)-forward measure, the caplet price is thus
+\[
+C_L(0;S,T)
+  = K P(0,S)\,
+    \mathbb E^{\mathbb Q^S}\!
+    \left[\left(\frac{1}{K}-P(S,T)\right)^+\right].
+\]
+
+Backward-looking caplet:
+The rate \(R(S,T)\) is determined at \(T\). Its accumulation
+factor is
+\[
+G_{S,T}=1+\delta R(S,T)
+       = \exp\!\left(\int_S^T r(u)\,du\right).
+\]
+The caplet pays
+\[
+\delta\bigl(R(S,T)-\kappa\bigr)^+
+  = (G_{S,T}-K)^+.
+\]
+To interpret the underlying, buy a zero-coupon bond maturing at
+\(S\) and reinvest its unit redemption payment in the money-market
+account from \(S\) to \(T\). The strategy costs \(P(0,S)\) today
+and is worth \(G_{S,T}\) at \(T\). The caplet is therefore a call
+on this reinvested bond position, exercised at \(T\), with strike
+\(K\). Under the \(T\)-forward measure, its price is
+\[
+C_R(0;S,T)
+  = P(0,T)\,\mathbb E^{\mathbb Q^T}[(G_{S,T}-K)^+].
+\]
+
+To see the bond-option decomposition, let
+\(E=\{G_{S,T}>K\}\) be the exercise event. Expanding the payoff gives
+\[
+C_R(0;S,T)
+  = P(0,T)\,\mathbb E^{\mathbb Q^T}[G_{S,T}\mathbbm{1}_E]
+    - K P(0,T)\,\mathbb Q^T(E).
+\]
+The first term is the value of receiving the reinvested bond
+position on exercise. For times after \(S\), we extend the \(S\)-forward measure
+\(\mathbb Q^S\) by reinvesting the \(S\)-bond's redemption
+payment in the money-market account.
+
+Writing \(\mathbb Q^{S}\) for the resulting measure,
+the change of numeraire at \(T\) gives
+\[
+\left.\frac{d\mathbb Q^{S}}{d\mathbb Q^T}
+\right|_{\mathcal F_T}
+  = \frac{P(0,T)}{P(0,S)}\,G_{S,T}.
+\]
+Consequently,
+\[
+C_R(0;S,T)
+  = P(0,S)\,\mathbb Q^{S}(E)
+    - K P(0,T)\,\mathbb Q^T(E).
+\]
+The two terms are the values of receiving the reinvested bond
+position and paying the strike, respectively, on the same
+exercise event.
+
+\subsection{Caplet and cap prices}
+\label{subsec:4g}
+
+For each accrual period \([S,T]\), we use the discount factors
+\(P(0,S)\) and \(P(0,T)\) from the log-linear bootstrap and the
+ATM strike \(\kappa\) from part 4\ref{subsec:4e}. Let \(K=1+\delta\kappa\)
+and \(B(v)=(e^{\beta v}-1)/\beta\).
+
+For the forward-looking caplet, the bond price \(P(S,T)\)
+in the put payoff from part 4\ref{subsec:4f} is lognormal under
+\(\mathbb Q^S\). Its log variance is
+\[
+v_L(S,T)
+ = \sigma^2 B(T-S)^2\int_0^S e^{2\beta(S-u)}\,du.
+\]
+Indeed, the random part of \(\log P(S,T)\) comes from the
+short rate at the reset date \(S\), with loading \(-B(T-S)\).
+
+For the backward-looking caplet, the log of the call underlying
+is \(\log G_{S,T}=\int_S^T r(u)\,du\). Shocks before \(S\)
+contribute the same variance \(v_L\). Shocks arriving during
+the accrual period contribute the second term below:
+\[
+v_R(S,T)
+ = v_L(S,T)+\sigma^2\int_S^T B(T-u)^2\,du.
+\]
+The measure changes in part 4\ref{subsec:4f} change the Gaussian means,
+while these variances are determined by the stochastic loadings.
+
+Evaluating the put and call expectations from part 4\ref{subsec:4f} gives
+the same pricing expression with a different log variance in
+each case. For \(j\in\{L,R\}\),
+\[
+\begin{aligned}
+d_{1,j}
+ &= \frac{\log\!\bigl(P(0,S)/(K P(0,T))\bigr)
+             +\tfrac12 v_j}{\sqrt{v_j}},\\
+d_{2,j} &= d_{1,j}-\sqrt{v_j},\\
+C_j(0;S,T)
+ &= P(0,S)\Phi(d_{1,j})-K P(0,T)\Phi(d_{2,j}),
+\end{aligned}
+\]
+where \(\Phi\) is the standard normal cumulative distribution
+function. We sum the 19 caplet prices before rounding to obtain
+each cap price.
+
+\begin{table}[H]
+  \centering
+  \caption{Caplet and cap prices in basis points per unit notional.}
+  \label{tab:cap-prices}
+  \vspace{4pt}
+  \begin{tabular}{lrr}
+    \toprule
+    Accrual period (years) & Forward-looking & Backward-looking \\
+    \midrule
+    0.25--0.50 &  3.7271 &  4.4895 \\
+    0.50--0.75 &  5.3829 &  5.9558 \\
+    0.75--1.00 &  6.5028 &  6.9868 \\
+    1.00--1.25 &  8.1657 &  8.5978 \\
+    1.25--1.50 &  8.7928 &  9.1879 \\
+    1.50--1.75 &  9.2805 &  9.6485 \\
+    1.75--2.00 &  9.6630 & 10.0102 \\
+    2.00--2.25 &  9.5616 &  9.8920 \\
+    2.25--2.50 &  9.7877 & 10.1045 \\
+    2.50--2.75 &  9.9741 & 10.2795 \\
+    2.75--3.00 & 10.1167 & 10.4125 \\
+    3.00--3.25 & 11.3575 & 11.6447 \\
+    3.25--3.50 & 11.4453 & 11.7250 \\
+    3.50--3.75 & 11.4814 & 11.7544 \\
+    3.75--4.00 & 11.4961 & 11.7632 \\
+    4.00--4.25 & 11.4928 & 11.7544 \\
+    4.25--4.50 & 11.4742 & 11.7309 \\
+    4.50--4.75 & 11.4427 & 11.6948 \\
+    4.75--5.00 & 11.4002 & 11.6481 \\
+    \midrule
+    \textbf{Cap total} & \textbf{182.5452} & \textbf{189.2807} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The backward-looking cap is more expensive because its floating
+rate remains exposed to shocks during each accrual period. The
+resulting additional variance increases the value of every caplet.
+
+\subsection{Black implied volatilities}
+\label{subsec:4h}
+
+For each caplet on \([S,T]\), we use the common quarterly forward
+rate
+\[
+F=\frac{P(0,S)/P(0,T)-1}{\delta}
+\]
+and the ATM cap strike \(\kappa\) from part 4\ref{subsec:4e}. The Black
+caplet price at volatility \(\nu\) is
+\[
+C^{\mathrm{Black}}(\nu)
+  = \delta P(0,T)\bigl[F\Phi(d_1)-\kappa\Phi(d_2)\bigr],
+\qquad
+d_1=\frac{\log(F/\kappa)+\tfrac12\nu^2\tau}{\nu\sqrt{\tau}},
+\qquad d_2=d_1-\nu\sqrt{\tau}.
+\]
+Under the course's quoting convention, we take \(\tau=S\) for the
+forward-looking caplet, whose rate is fixed at the reset date,
+and \(\tau=T\) for the backward-looking caplet, whose rate is
+determined at the end of the accrual period.
+
+For each caplet, we solve
+\(C^{\mathrm{Black}}(\nu)=C^{\mathrm{HW}}\) numerically using
+the full-precision Hull--White price from part 4\ref{subsec:4g}.
+For each cap, we solve for a single flat volatility
+\(\nu_{\mathrm{cap}}\) such that
+\[
+\sum_{i=1}^{19} C_i^{\mathrm{Black}}(\nu_{\mathrm{cap}})
+  = \sum_{i=1}^{19} C_i^{\mathrm{HW}}.
+\]
+
+\begin{table}[H]
+  \centering
+  \caption{Annualized Black implied volatilities.}
+  \label{tab:black-volatilities}
+  \vspace{4pt}
+  \begin{tabular}{lrr}
+    \toprule
+    Accrual period (years) & Forward-looking (\%) & Backward-looking (\%) \\
+    \midrule
+    0.25--0.50 & 23.7506 & 19.5906 \\
+    0.50--0.75 & 23.0543 & 20.5501 \\
+    0.75--1.00 & 22.3916 & 20.6667 \\
+    1.00--1.25 & 21.5639 & 20.3024 \\
+    1.25--1.50 & 20.9688 & 19.9986 \\
+    1.50--1.75 & 20.4024 & 19.6359 \\
+    1.75--2.00 & 19.8631 & 19.2466 \\
+    2.00--2.25 & 19.4356 & 18.9315 \\
+    2.25--2.50 & 18.9472 & 18.5335 \\
+    2.50--2.75 & 18.4791 & 18.1380 \\
+    2.75--3.00 & 18.0331 & 17.7514 \\
+    3.00--3.25 & 17.3859 & 17.1563 \\
+    3.25--3.50 & 16.9808 & 16.7922 \\
+    3.50--3.75 & 16.5990 & 16.4451 \\
+    3.75--4.00 & 16.2347 & 16.1106 \\
+    4.00--4.25 & 15.8870 & 15.7886 \\
+    4.25--4.50 & 15.5549 & 15.4789 \\
+    4.50--4.75 & 15.2377 & 15.1812 \\
+    4.75--5.00 & 14.9345 & 14.8952 \\
+    \midrule
+    \textbf{Flat cap volatility} & \textbf{17.9763} & \textbf{17.5443} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Interpreting the implied volatility curves}
+\label{subsec:4i}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]
+    {figures/question_4i_implied_volatilities.pdf}
+  \caption{Annualized Black implied volatilities by caplet
+  reset time. Both series use the reset time \(S\) on the
+  horizontal axis. The Black expiries are \(S\) for forward-looking
+  caplets and \(T=S+\delta\) for backward-looking caplets.}
+  \label{fig:caplet-implied-vols}
+\end{figure}
+
+The forward-looking implied volatility declines across the
+reset dates. With fixed accrual length \(\delta\), the log variance
+from part 4\ref{subsec:4g} satisfies
+\[
+\frac{v_L}{S}
+ = \sigma^2 B(\delta)^2
+   \frac{1-e^{-2aS}}{2aS},
+\qquad a=-\beta=0.25.
+\]
+The final factor decreases with \(S\). Mean reversion limits
+the cumulative variance, so the annualized variance falls
+as the reset horizon increases.
+
+The backward-looking series initially rises, peaks at the
+nine-month reset, and then declines. It includes extra variance
+from shocks during accrual, but Black annualizes it over
+\(T=S+\delta\). At short maturities, using \(B(u)\approx u\)
+gives
+\[
+\frac{v_R}{T}
+ \approx \sigma^2\delta^2\frac{S+\delta/3}{S+\delta},
+\]
+which increases with \(S\). At longer maturities, mean reversion
+limits variance growth and the annualized volatility falls.
+The two Black volatilities become closer as the extra quarter
+accounts for a smaller fraction of the expiry. The backward-looking
+caplets still have higher prices because their rates are exposed
+to shocks for longer.
+
+The Hull--White parameter \(\sigma=0.01\) is an absolute
+short-rate volatility. A Black implied volatility is a relative
+volatility of the quarterly rate, inferred by matching the caplet
+price. For a forward rate \(F\) and a caplet close to the money,
+linearizing \(\log(1+\delta F)\) gives the approximation
+\[
+\nu_j \approx
+  \frac{1+\delta F}{\delta F}
+  \sqrt{\frac{v_j}{\tau_j}},
+\qquad \tau_L=S,\quad \tau_R=T.
+\]
+Since \(v_L\) and \(v_R\) are proportional to \(\sigma^2\),
+increasing \(\sigma\) raises the implied volatilities. The
+conversion to relative rate volatility and the annualization
+horizon explain why the Black volatilities vary by caplet
+even though \(\sigma\) is constant.
 
 \end{document}
