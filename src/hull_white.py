@@ -1,5 +1,3 @@
-"""Hull--White curve fitting, futures adjustments, and caplet pricing."""
-
 from bisect import bisect_right
 from math import exp, expm1, log, sqrt
 
@@ -9,7 +7,6 @@ from scipy.special import ndtr
 
 
 def black_caplet_price(forward, strike, expiry, payment_annuity, volatility):
-    """Black caplet price, with payment_annuity = accrual times discount factor."""
     stddev = volatility * sqrt(expiry)
     if stddev == 0:
         return payment_annuity * max(forward - strike, 0.0)
@@ -18,7 +15,6 @@ def black_caplet_price(forward, strike, expiry, payment_annuity, volatility):
 
 
 def implied_black_volatility(price_at_vol, target):
-    """Invert a Black caplet price or a sum of Black caplet prices."""
     upper = 1.0
     while price_at_vol(upper) < target and upper < 16:
         upper *= 2
@@ -26,7 +22,6 @@ def implied_black_volatility(price_at_vol, target):
 
 
 def caplet_prices(start, end, p_start, p_end, strike, beta=-0.25, sigma=0.01):
-    """Forward- and backward-looking caplet values per unit notional."""
     accrual = end - start
 
     def loading(t):
@@ -47,7 +42,6 @@ def caplet_prices(start, end, p_start, p_end, strike, beta=-0.25, sigma=0.01):
 
 
 def sr3_convexity_adjustment(start, end, accrual, discount_ratio, beta=-0.25, sigma=0.01):
-    """Backward-looking futures rate minus forward rate, in decimal units."""
     def loading(t):
         return expm1(beta * t) / beta if beta else t
 
@@ -60,7 +54,6 @@ def sr3_convexity_adjustment(start, end, accrual, discount_ratio, beta=-0.25, si
 
 
 def initial_fit_rows(times, discounts, beta=-0.25, sigma=0.01):
-    """Compare discount factors and forwards at the knots and interval midpoints."""
     log_discounts = [log(price) for price in discounts]
     slopes = [(left - right) / (end - start)
               for left, right, start, end in zip(

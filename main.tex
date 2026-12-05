@@ -16,7 +16,7 @@
 \begin{document}
 \maketitle
 
-\section{Bootsrapping}
+\section{Bootstrapping}
 
 \subsection{Constructing the discount curve}\label{subsec:1a}
 
@@ -146,10 +146,9 @@ e_{\mathrm{bp}}=100\bigl(\widehat q-q_{\mathrm{market}}\bigr).
   \end{tabular}
 \end{table}
 
-The curve recovers all 15 input quotes to numerical precision.
-This is the expected result of exact bootstrapping, since each
-quoted instrument is repriced with the same formula used to
-construct the curve.
+All 15 repricing errors round to 0.0000 bp. This checks that we
+used the same pricing formulas to build the curve and to recover
+the quotes.
 
 \subsection{Zero-coupon bond prices and spot rates}\label{subsec:1c}
 
@@ -279,7 +278,7 @@ rates in Table~\ref{tab:zero-coupon-bonds}. Let
 \[
 I_1(x)=\frac{1-e^{-x}}{x},\qquad I_2(x)=I_1(x)-e^{-x}.
 \]
-The Nelson--Siegel (NS) and Nelson--Siegel--Svensson (NSS) yields are
+The Nelson--Siegel (NS) and Nelson--Siegel-Svensson (NSS) yields are
 \begin{align*}
 \widehat y_{\mathrm{NS}}(\tau)
   &= \beta_0+\beta_1 I_1(a_1\tau)+\beta_2 I_2(a_1\tau),\\
@@ -326,10 +325,9 @@ basis points, $10^4\sqrt{J(\hat\theta)}$.
   \end{tabular}
 \end{table}
 
-NSS fits the ten yields more closely than NS. The NS fit has a
-small decay rate and a negative \(\beta_0\). Since the fitted
-yield converges to \(\beta_0\) at long maturities, this NS
-calibration should be interpreted over the observed maturity range.
+NSS fits the ten yields more closely. The NS fit has a negative
+long-run level, so extrapolating it would eventually produce
+negative yields, even though the observed yields are all positive.
 
 \subsection{Repricing with Nelson--Siegel and Svensson}
 \label{subsec:2b}
@@ -432,17 +430,15 @@ flows between curve nodes, the price depends on the interpolation
 rule. We would compare it with the NSS price to assess that
 dependence.
 
-We would use the NSS curve to compute duration, convexity,
-DV01, and PV01. It combines a close fit to the observed yields
-with a smooth instantaneous forward curve. We would use the
-same NSS specification to reprice the position under each rate
-shock. When shocking market quotes, we would recalibrate NSS
-and check that small changes in the inputs produce stable risk
-estimates.
+We would use NSS for duration, convexity, DV01, and PV01 because
+it gives a smooth forward curve while keeping all 15 quote errors
+below 0.5 bp in absolute value. Before relying on the resulting
+sensitivities, we would bump the market quotes and recalibrate
+to see how much the risk estimates change.
 
 
 \section{Deterministic-shift extensions}
-AI was used in this section to improve the writing of certain points and to assist in writing certain LaTeX equations.
+
 \subsection{Solving for the Hull-White short rate}\label{subsec:3a}
 
 We measure time in years from the spot date, which we denote by $t=0$. Under the risk-neutral measure $\mathbb{Q}$, following Hull-White extended Vasicek model, which one has the following short-rate dynamics:
@@ -595,7 +591,11 @@ the negative maturity derivative gives \(f(0,T)=f_0(T)\).
 At an interior knot, the log discount curve has different
 left and right slopes, so we use the right-hand derivative to
 define the forward rate. The discount-factor identity still
-holds at the knot.
+holds at the knot. Since the Vasicek forward curve is continuous, each jump in
+\(f_0\) produces a jump of the same size in \(\phi\). The exact
+fit therefore uses the generalized deterministic-shift model.
+The short rate follows the Hull-White diffusion between knots
+and has deterministic jumps at the knots.
 
 For the numerical check, we compute the Vasicek bond price
 with the initial rate from part 4\ref{subsec:4a}, \(\beta=-0.25\), and
@@ -643,7 +643,7 @@ for NSS, compared with \(3.6701\%\) for the bootstrap.
 The NS and NSS forward curves are smooth, so the shift is
 differentiable and the drift adjustment
 \(b(T)=\phi'(T)-\beta\phi(T)\) is continuous. The resulting
-Hull--White model fits the chosen NS or NSS curve exactly at
+Hull-White model fits the chosen NS or NSS curve exactly at
 time zero. Its fit to the original bootstrap nodes therefore
 inherits the fitting errors of the chosen parametric curve.
 
@@ -709,15 +709,19 @@ F_{\mathrm{fut}}-F
 \]
 
 We use \(\beta=-0.25\), \(\sigma=0.01\), and the log-linear
-discount curve from Part 1\ref{subsec:1d}.
+discount curve built from the ten Table 2 maturities in
+Part 1\ref{subsec:1d}. Section 1 fits the market quotes using
+the full set of bootstrap nodes. The adjustment in the table
+is the difference between the model futures rate and the model
+forward rate evaluated on the same interpolated curve.
 
 \begin{table}[htbp]
   \centering
-  \caption{Hull--White convexity adjustments for the SR3 contracts.}
+  \caption{Hull-White convexity adjustments for the SR3 contracts.}
   \vspace{4pt}
   \begin{tabular}{lrrr}
     \toprule
-    Contract & Forward rate & Futures rate & Adjustment (bp) \\
+    Contract & Model forward rate & Model futures rate & Adjustment (bp) \\
     \midrule
     SR3 Sep-26 & 3.9050\% & 3.9054\% & 0.0401 \\
     SR3 Dec-26 & 3.9050\% & 3.9064\% & 0.1372 \\
@@ -851,10 +855,6 @@ C_R(0;S,T)
   = P(0,S)\,\mathbb Q^{S}(E)
     - K P(0,T)\,\mathbb Q^T(E).
 \]
-The two terms are the values of receiving the reinvested bond
-position and paying the strike, respectively, on the same
-exercise event.
-
 \subsection{Caplet and cap prices}
 \label{subsec:4g}
 
@@ -963,7 +963,7 @@ determined at the end of the accrual period.
 
 For each caplet, we solve
 \(C^{\mathrm{Black}}(\nu)=C^{\mathrm{HW}}\) numerically using
-the full-precision Hull--White price from part 4\ref{subsec:4g}.
+the full-precision Hull-White price from part 4\ref{subsec:4g}.
 For each cap, we solve for a single flat volatility
 \(\nu_{\mathrm{cap}}\) such that
 \[
@@ -1043,12 +1043,15 @@ gives
 \]
 which increases with \(S\). At longer maturities, mean reversion
 limits variance growth and the annualized volatility falls.
-The two Black volatilities become closer as the extra quarter
-accounts for a smaller fraction of the expiry. The backward-looking
-caplets still have higher prices because their rates are exposed
-to shocks for longer.
 
-The Hull--White parameter \(\sigma=0.01\) is an absolute
+The backward-looking caplets cost more for every period in our
+table, yet their annualized Black volatilities are lower. Their
+rates accumulate additional uncertainty during the accrual quarter,
+and Black spreads that uncertainty over the longer expiry \(T\).
+The gap in quoted volatilities narrows as that quarter becomes a
+smaller share of the expiry.
+
+The Hull-White parameter \(\sigma=0.01\) is an absolute
 short-rate volatility. A Black implied volatility is a relative
 volatility of the quarterly rate, inferred by matching the caplet
 price. For a forward rate \(F\) and a caplet close to the money,
@@ -1064,5 +1067,11 @@ increasing \(\sigma\) raises the implied volatilities. The
 conversion to relative rate volatility and the annualization
 horizon explain why the Black volatilities vary by caplet
 even though \(\sigma\) is constant.
+
+\paragraph{Use of AI assistance.}
+We used AI assistance to implement parts of the Python code,
+check numerical results and mathematical details, and refine
+some explanations and \LaTeX{} in the report. We completed
+the remaining work independently.
 
 \end{document}

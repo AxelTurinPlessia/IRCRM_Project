@@ -1,5 +1,3 @@
-"""Table 1 quotes and the date conventions of Question 1(a)."""
-
 from __future__ import annotations
 
 import calendar
@@ -16,12 +14,10 @@ MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
 def act360(start: date, end: date) -> float:
-    """Actual calendar-day accrual fraction (end date excluded)."""
     return (end - start).days / 360.0
 
 
 def act365(start: date, end: date) -> float:
-    """Actual calendar days divided by 365, including in leap years."""
     return (end - start).days / 365.0
 
 
@@ -31,12 +27,6 @@ def third_wednesday(year: int, month: int) -> date:
 
 
 def annual_payment_dates(spot: date, years: int) -> list[date]:
-    """Reproduce the annual schedule on slide 121.
-
-    Roll each original August 19 anniversary forward over weekends. This
-    matches the supplied schedule; it is not a general US holiday calendar.
-    Compute each anniversary from spot, avoiding cumulative date drift.
-    """
     dates = []
     for year in range(spot.year + 1, spot.year + years + 1):
         payment = date(year, spot.month, spot.day)
@@ -57,18 +47,12 @@ class MarketQuote:
 
     @property
     def rate(self) -> float:
-        """Decimal annual rate, converting futures prices as (100-q)/100."""
         if self.kind in ("SR1", "SR3"):
             return (100.0 - self.quote) / 100.0
         return self.quote / 100.0
 
 
 def load_quotes(path: Path, spot: date = SPOT_DATE) -> list[MarketQuote]:
-    """Read the existing CSV without changing the original quotes.
-
-    SR1 Aug-26 is deliberately shortened to [spot, 1 Sep), as specified
-    by the project. SR3 labels identify the reference quarter's START.
-    """
     quotes = []
     with path.open(newline="", encoding="utf-8") as handle:
         for row in csv.DictReader(handle):

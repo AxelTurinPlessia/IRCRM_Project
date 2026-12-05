@@ -1,5 +1,3 @@
-"""Discount and rate plots for the bootstrapped and smoothed curves."""
-
 from datetime import date, timedelta
 from math import log
 from pathlib import Path
@@ -116,7 +114,6 @@ def plot_curve_comparison(curve: DiscountCurve, maturities: list[date],
 
 
 def plot_caplet_volatilities(caplet_vols, output: Path) -> None:
-    """Plot annualized Black volatilities against the common reset schedule."""
     from matplotlib.backends.backend_pdf import FigureCanvasPdf
     from matplotlib.figure import Figure
     from matplotlib.ticker import PercentFormatter

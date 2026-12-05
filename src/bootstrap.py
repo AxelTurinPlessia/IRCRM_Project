@@ -1,10 +1,3 @@
-"""Exact bootstrap using FIN-416 slides 118--122.
-
-SR1 and SR3 rates are both used as simple forward-rate proxies, following
-the course bootstrap. SR1 actually settles on an arithmetic average:
-this proxy is an approximation in addition to ignoring convexity.
-"""
-
 from __future__ import annotations
 
 from bisect import bisect_left
@@ -16,7 +9,6 @@ from .market_data import MarketQuote, SPOT_DATE, act360, annual_payment_dates
 
 
 def linear_value(target: date, left: date, right: date, a: float, b: float) -> float:
-    """Interpolate using actual calendar-day distances, without extrapolation."""
     if not left <= target <= right or left == right:
         raise ValueError("Interpolation requires distinct bracketing dates")
     weight = (target - left).days / (right - left).days
@@ -38,7 +30,6 @@ class DiscountCurve:
         self.sources[maturity] = source
 
     def discount(self, maturity: date) -> float:
-        """Return a bootstrapped node; interpolate log discounts between nodes."""
         if maturity in self.discounts:
             return self.discounts[maturity]
         dates = sorted(self.discounts)
@@ -54,7 +45,6 @@ class DiscountCurve:
 
 
 def bootstrap(quotes: list[MarketQuote], spot: date = SPOT_DATE) -> DiscountCurve:
-    """Construct all reset/payment nodes, including 30 annual OIS payments."""
     curve = DiscountCurve(spot)
     curve.add(spot, 1.0, "spot normalization")
 
@@ -124,7 +114,6 @@ def bootstrap(quotes: list[MarketQuote], spot: date = SPOT_DATE) -> DiscountCurv
 
 
 def reprice_quote(curve: DiscountCurve, quote: MarketQuote) -> float:
-    """Recompute the Table 1 quote in its original quotation units."""
     if quote.kind == "OIS":
         if quote.tenor_years is None:
             raise ValueError(f"Missing OIS tenor for {quote.instrument}")

@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1796491142.44378 "/Users/axelturin-plessia/Documents/EPFL/Master/MA3/IRCRM/IRCRM_Project/main.tex" "main.pdf" "main" 1796491143.03958 0
-  "/Users/axelturin-plessia/Documents/EPFL/Master/MA3/IRCRM/IRCRM_Project/main.tex" 1796491124.58522 40588 58817856f433aa444632e2f0099f0e1c ""
+["pdflatex"] 1796493523.14129 "/Users/axelturin-plessia/Documents/EPFL/Master/MA3/IRCRM/IRCRM_Project/main.tex" "main.pdf" "main" 1796493523.76893 0
+  "/Users/axelturin-plessia/Documents/EPFL/Master/MA3/IRCRM/IRCRM_Project/main.tex" 1796493459.36536 41068 e9b87cfe588ee2b6146121b5a8e0d6a7 ""
   "/Users/axelturin-plessia/Library/texlive/2025/texmf-var/fonts/pk/ljfour/public/bbm/bbm10.657pk" 1796491142.03638 7808 2785c535be9cdb58e6c0685777047dc7 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -108,9 +108,9 @@
   "figures/question_1d_curves.pdf" 1795019651.56991 28512 9718907f2a07de5794acfb24a2af9fa1 ""
   "figures/question_2c_curve_comparison.pdf" 1795628476.2534 24327 655e8623286c35e6ae738bfe4705cc1b ""
   "figures/question_4i_implied_volatilities.pdf" 1796490957.68394 19413 369530388c7e60ad4df0fe48813f449a ""
-  "main.aux" 1796491142.97513 8941 ab0bdbd291565745931968a324657292 "pdflatex"
-  "main.out" 1796491142.97587 6229 1f78d61bdf5a2862986be9421183210a "pdflatex"
-  "main.tex" 1796491124.58522 40588 58817856f433aa444632e2f0099f0e1c ""
+  "main.aux" 1796493523.7011 9048 2dab40257714abd43e1ed4b3cc05f3c9 "pdflatex"
+  "main.out" 1796493523.70202 6234 b321a6228a971c3b04d26b0cfecb3f77 "pdflatex"
+  "main.tex" 1796493459.36536 41068 e9b87cfe588ee2b6146121b5a8e0d6a7 ""
   (generated)
   "main.aux"
   "main.log"

@@ -1,5 +1,3 @@
-"""Nelson–Siegel and Nelson–Siegel–Svensson yield calibration."""
-
 from dataclasses import dataclass
 
 import numpy as np
@@ -8,7 +6,6 @@ from scipy.optimize import minimize
 
 
 def _yield_design(times, decay_rates):
-    """Yield loadings, with the continuous extension at zero maturity."""
     times = np.asarray(times, dtype=float)
     x = times[..., None] * decay_rates
     slope = np.divide(-np.expm1(-x), x, out=np.ones_like(x), where=x != 0)
@@ -25,15 +22,12 @@ class SmoothCurve:
     decay_rates: tuple[float, ...]
 
     def spot_rate(self, times):
-        """Continuously compounded spot rates in decimal units."""
         return _yield_design(times, self.decay_rates) @ self.betas
 
     def discount(self, times):
-        """Discount factors at ACT/365 times in years."""
         return np.exp(-np.asarray(times) * self.spot_rate(times))
 
     def forward_rate(self, times):
-        """Instantaneous forward rates on the ACT/365 time axis."""
         x = np.asarray(times, dtype=float)[..., None] * self.decay_rates
         exponential = np.exp(-x)
         beta_0, beta_1, beta_2 = self.betas[:3]
@@ -44,7 +38,6 @@ class SmoothCurve:
 
 
 def calibrate_curve(times, yields, decay_count: int) -> tuple[SmoothCurve, float]:
-    """Fit NS (one decay) or NSS (two). Return the curve and yield RMSE in bp."""
     if decay_count not in (1, 2):
         raise ValueError("NS uses one decay rate and NSS uses two")
     yields_bp = 10_000.0 * np.asarray(yields, dtype=float)
