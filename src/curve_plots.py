@@ -113,3 +113,29 @@ def plot_curve_comparison(curve: DiscountCurve, maturities: list[date],
 
     output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output)
+
+
+def plot_caplet_volatilities(caplet_vols, output: Path) -> None:
+    """Plot annualized Black volatilities against the common reset schedule."""
+    from matplotlib.backends.backend_pdf import FigureCanvasPdf
+    from matplotlib.figure import Figure
+    from matplotlib.ticker import PercentFormatter
+
+    resets, _, forward_vols, backward_vols = zip(*caplet_vols)
+    fig = Figure(figsize=(7.2, 3.6), layout="constrained")
+    FigureCanvasPdf(fig)
+    ax = fig.subplots()
+    ax.plot(resets, forward_vols, color="#2058a4", marker="o", markersize=3.5,
+            linewidth=1.7, label="Forward-looking")
+    ax.plot(resets, backward_vols, color="#ad4f13", marker="s", markersize=3.5,
+            linewidth=1.7, linestyle="--", label="Backward-looking")
+    ax.set(xlabel="Caplet reset time $S$ (ACT/365 years)",
+           ylabel="Annualized Black implied volatility")
+    ax.set_xticks([0.25, 1, 2, 3, 4, 4.75])
+    ax.yaxis.set_major_formatter(PercentFormatter(xmax=100, decimals=0))
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", color="#e2e5e9", linewidth=0.7)
+    ax.legend(loc="upper right", frameon=False)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output)

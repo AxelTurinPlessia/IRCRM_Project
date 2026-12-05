@@ -104,6 +104,8 @@ INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecounter
 INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/float/float.sty
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/float/float.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/bbm-macros/bbm.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/bbm-macros/bbm.sty
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 INPUT ./main.aux
@@ -179,9 +181,21 @@ INPUT ./figures/question_2c_curve_comparison.pdf
 INPUT ./figures/question_2c_curve_comparison.pdf
 INPUT ./figures/question_2c_curve_comparison.pdf
 INPUT ./figures/question_2c_curve_comparison.pdf
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/bbm-macros/ubbm.fd
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/bbm-macros/ubbm.fd
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/bbm-macros/ubbm.fd
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/bbm/bbm10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/bbm/bbm8.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/bbm/bbm6.tfm
+INPUT ./figures/question_4i_implied_volatilities.pdf
+INPUT ./figures/question_4i_implied_volatilities.pdf
+INPUT ./figures/question_4i_implied_volatilities.pdf
+INPUT ./figures/question_4i_implied_volatilities.pdf
+INPUT ./figures/question_4i_implied_volatilities.pdf
 INPUT main.aux
 INPUT ./main.out
 INPUT ./main.out
+INPUT /Users/axelturin-plessia/Library/texlive/2025/texmf-var/fonts/pk/ljfour/public/bbm/bbm10.657pk
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb
@@ -195,5 +209,6 @@ INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pf
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb
