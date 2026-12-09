@@ -16,40 +16,40 @@
 \begin{document}
 \maketitle
 
+Disclaimer on AI usage: LLMs were used to implement the analytical methods in python code, to write up latex format tables and complex equations (notably part 3), and to check the coherence of our results and so the potential elements we may have missed.
+
 \section{Bootsrapping}
 
 \subsection{Constructing the discount curve}\label{subsec:1a}
 
-Let \(t_0=\text{19 August 2026}\) be the spot date and let
+Let \(t_0\) be the spot date, that is the 19th of August 2026 be the spot date and let
 \(P(t_0,T)\) denote the discount factor from \(t_0\) to maturity
 \(T\), with \(P(t_0,t_0)=1\). For an accrual period \([A,B)\),
 the ACT/360 fraction \(\alpha(A,B)\) is the number of calendar
 days from \(A\) to \(B\) divided by 360.
 
-The overnight SOFR quote is \(3.62\%\) per year. From the spot date
-to \(T=\text{20 August 2026}\), the accrual fraction is \(1/360\).
-Discounting the principal plus one day's simple interest gives
+The overnight SOFR quote is given by the question as \(3.62\%\) per year, so as from the spot date
+to \(T=\text{20 August 2026}\), the accrual fraction is \(1/360\),  discounting the principal plus one day's simple interest gives us
 \[
 P(t_0,T)=\frac{1}{1+0.0362\times\frac{1}{360}}
     \approx 0.9999.
 \]
-We assume zero futures convexity adjustment and use the implied
+Note that we are we assume zero futures convexity adjustment and use the implied
 futures rate as the simple forward rate \(F(t_0;A,B)\) at spot
-for the accrual period \([A,B)\). For SR1,
+for the accrual period \([A,B)\). So for SR1,
 this follows the approximation of using the arithmetic
-average of daily SOFR as a proxy for the simple forward rate.
-The forward-rate identity gives
+average of daily SOFR as a proxy for the simple forward rate, and the forward-rate identity implies that
 \[
 1+\alpha(A,B)F(t_0;A,B)=\frac{P(t_0,A)}{P(t_0,B)},
 \qquad
 P(t_0,B)=\frac{P(t_0,A)}{1+\alpha(A,B)F(t_0;A,B)}.
 \]
-The modified August SR1 contract accrues from the spot date to
-1 September 2026, giving a 13-day accrual period. We apply the
+We then have that the modified August SR1 contract accrues from the spot date to
+1 September 2026, which means a 13-day accrual period. So, we apply the
 recursion over this period and then over the September SR1
-period, from 1 September to 1 October 2026.
+period: that is from 1 September to 1 October 2026.
 
-The first SR3 contract starts on 16 September 2026, halfway
+Furthermore, the first SR3 contract starts on 16 September 2026, halfway
 between the two SR1 end dates. We interpolate the logarithms of
 the corresponding discount factors:
 \[
@@ -58,7 +58,7 @@ the corresponding discount factors:
   + \tfrac12\log P(t_0,\text{1 Oct 2026}).
 \]
 Starting from this node, we apply the same forward-rate recursion
-across the four SR3 reference quarters. Each quarter
+across the four SR3 reference quarters. Noting that we consider that each quarter
 spans 91 calendar days, and the final one ends on
 15 September 2027.
 
@@ -66,16 +66,16 @@ Let \(U_0=t_0\), and let \(U_1,\ldots,U_{30}\) be the annual
 OIS payment dates from the course schedule. We obtain the first
 payment discount factor \(P(t_0,U_1)\) by interpolating simple
 ACT/360 spot rates between the two SR3 maturities that bracket
-\(U_1\). Part 1\ref{subsec:1e} gives the calculation.
+\(U_1\) (Part 1\ref{subsec:1e} gives the calculation).
 
 For a spot-starting OIS maturing at \(U_n\), write
 \(\alpha_i=\alpha(U_{i-1},U_i)\) and let \(K_n\) be the par
 fixed rate. The discounted floating payments telescope to
-\(1-P(t_0,U_n)\). Equating the two legs gives
+\(1-P(t_0,U_n)\). Equating the two legs then gives us
 \[
 K_n\sum_{i=1}^{n}\alpha_i P(t_0,U_i)=1-P(t_0,U_n).
 \]
-Solving for the final discount factor yields
+And solving for the final discount factor finally yields
 \[
 P(t_0,U_n)
   = \frac{1-K_n\sum_{i=1}^{n-1}\alpha_i P(t_0,U_i)}
@@ -83,7 +83,7 @@ P(t_0,U_n)
 \]
 For an annual maturity without a quoted OIS rate, we interpolate
 the par fixed rate linearly between the surrounding quoted
-maturities, using actual calendar-day distances. We then apply
+maturities, using actual calendar-day distances; and we then apply
 the recursion sequentially from \(U_2\) through \(U_{30}\).
 
 The bootstrap yields discount factors at 38 future reset and payment
@@ -101,7 +101,7 @@ accrual period \([A,B)\) is
 \]
 We convert this rate back to the original quote convention:
 \(100\widehat r(A,B)\) for overnight SOFR and \(100(1-\widehat r(A,B))\)
-for SR1 and SR3. We retain the modified August SR1 accrual period
+for SR1 and SR3, and we retain the modified August SR1 accrual period
 and the futures assumptions used in part 1\ref{subsec:1a}.
 
 For an OIS maturing at \(U_n\), we recover the par fixed rate by
@@ -146,21 +146,20 @@ e_{\mathrm{bp}}=100\bigl(\widehat q-q_{\mathrm{market}}\bigr).
   \end{tabular}
 \end{table}
 
-The curve recovers all 15 input quotes to numerical precision.
-This is the expected result of exact bootstrapping, since each
+Note that this recovery of results is the expected outcome of exact bootstrapping, since each
 quoted instrument is repriced with the same formula used to
 construct the curve.
 
 \subsection{Zero-coupon bond prices and spot rates}\label{subsec:1c}
 
-We take the discount factors \(P(t_0,T_i)\) from the bootstrapped
+here, we take the discount factors \(P(t_0,T_i)\) from the bootstrapped
 curve at the maturities listed in Table~2 of the project instructions.
-Under ACT/365, the time to maturity is
+First, under ACT/365, the time to maturity is
 \[
 \delta(t_0,T_i)
   = \frac{\text{number of calendar days from }t_0\text{ to }T_i}{365}.
 \]
-The continuously compounded spot rate \(y(t_0,T_i)\) satisfies
+Then, as the continuously compounded spot rate \(y(t_0,T_i)\) satisfies
 \(P(t_0,T_i)=\exp[-y(t_0,T_i)\delta(t_0,T_i)]\), so
 \[
 y(t_0,T_i)=-\frac{\log P(t_0,T_i)}{\delta(t_0,T_i)}.
@@ -192,8 +191,8 @@ y(t_0,T_i)=-\frac{\log P(t_0,T_i)}{\delta(t_0,T_i)}.
 \subsection{Interpolated discount, spot, and forward curves}\label{subsec:1d}
 
 We use the ten discount factors from part 1\ref{subsec:1c} and the spot
-normalization \(P(t_0,t_0)=1\). Let \(\tau=\delta(t_0,T)\) denote
-time to maturity under ACT/365. Between consecutive nodes with
+normalization \(P(t_0,t_0)=1\). Where we let \(\tau=\delta(t_0,T)\) denote
+time to maturity under ACT/365, we have that between consecutive nodes with
 times \(\tau_i\) and \(\tau_{i+1}\), we interpolate the log
 discount factor as
 \[
@@ -202,13 +201,12 @@ discount factor as
 \qquad
 w=\frac{\tau-\tau_i}{\tau_{i+1}-\tau_i}.
 \]
-We evaluate the interpolated curve at the 10,950 daily maturities
-\(\tau=m/365\), for \(m=1,\ldots,365\times30\).
-
-The continuously compounded spot rate is
-\(y(t_0,T)=-\log P(t_0,T)/\tau\). The instantaneous forward rate is
+We then evaluate the interpolated curve at the 10,950 daily maturities
+\(\tau=m/365\), for \(m=1,\ldots,365\times30\);
+the continuously compounded spot rate is
+\(y(t_0,T)=-\log P(t_0,T)/\tau\); the instantaneous forward rate is
 the negative slope of the log discount factor with respect to
-\(\tau\). Within each interpolation interval, it is therefore
+\(\tau\); so within each interpolation interval, it is therefore
 constant and given by
 \[
 f(t_0,T)
@@ -218,9 +216,9 @@ f(t_0,T)
 This gives the forward curve its step shape, with changes in slope
 at the interpolation nodes.
 
-Figure~\ref{fig:bootstrap-curves} shows the discount curve and
-the two rate curves. The crosses mark the ten discount factors
-from part 1\ref{subsec:1c}. The final cross is at \(30.0274\) ACT/365 years,
+In figure~\ref{fig:bootstrap-curves} just below, we have plotted the discount curve and
+the two rate curves, where the crosses mark the ten discount factors
+from part 1\ref{subsec:1c}, the final cross being at \(30.0274\) ACT/365 years,
 so the discount line extends to that node beyond the 30-year grid.
 
 \begin{figure}[H]
@@ -235,37 +233,37 @@ so the discount line extends to that node beyond the 30-year grid.
 
 The 19 August 2027 row in Table~\ref{tab:zero-coupon-bonds}
 is the only row without a matching maturity in Table~1 of the
-project instructions. It corresponds to \(U_1\), the first annual
+project instructions, it corresponds to \(U_1\), the first annual
 OIS payment date. Since the quoted OIS maturities start at 2Y,
 we obtain \(P(t_0,U_1)\) from the futures segment.
 
-The date \(U_1\) lies between the last two SR3 maturities,
+Let the date \(U_1\) lies between the last two SR3 maturities,
 \(A=\text{16 June 2027}\) and \(B=\text{15 September 2027}\).
-The SR3 bootstrap gives \(P(t_0,A)\approx 0.9682\) and
+Here, the SR3 bootstrap gives \(P(t_0,A)\approx 0.9682\) and
 \(P(t_0,B)\approx 0.9585\). Using the full-precision discount
-factors, we calculate the simple ACT/360 spot rates:
+factors, we also calculate the following simple ACT/360 spot rates:
 \[
 L(A)=\frac{1/P(t_0,A)-1}{301/360}\approx 3.9296\%,
 \qquad
 L(B)=\frac{1/P(t_0,B)-1}{392/360}\approx 3.9767\%.
 \]
-The interval from \(A\) to \(B\) spans 91 days. Since \(U_1\)
+note that the interval from \(A\) to \(B\) spans 91 days, since \(U_1\)
 is 64 days after \(A\) and 27 days before \(B\), linear
-interpolation of the simple spot rates gives
+interpolation of the simple spot rates implies that
 \[
 L(U_1)=\frac{27}{91}L(A)+\frac{64}{91}L(B)
       \approx 3.9627\%.
 \]
-There are 365 days from \(t_0\) to \(U_1\), so
+Moreover, there are 365 days from \(t_0\) to \(U_1\), so
 \[
 P(t_0,U_1)=\frac{1}{1+(365/360)L(U_1)}\approx 0.9614.
 \]
 Using ACT/365 for reporting, the time to maturity is
-\(1.0000\) year and the continuously compounded spot rate is
+one year and the continuously compounded spot rate is
 \(3.9391\%\).
 
-With \(P(t_0,U_1)\) known, the 2Y par quote determines
-\(P(t_0,U_2)\approx 0.9233\). The first payment's discount factor
+With \(P(t_0,U_1)\) known, the 2Y par quote implies
+\(P(t_0,U_2)\) is approximately equal to \(0.9233\). The first payment's discount factor
 also enters the fixed-leg annuity for every longer OIS.
 
 \section{Comparing exact and smoothing methods}
@@ -273,8 +271,8 @@ also enters the fixed-leg annuity for every longer OIS.
 \subsection{Calibrating the Nelson--Siegel and Svensson curves}
 \label{subsec:2a}
 
-We calibrate both models to the ten continuously compounded spot
-rates in Table~\ref{tab:zero-coupon-bonds}. Let
+For this question, we calibrate both models to the ten continuously compounded spot
+rates in Table~\ref{tab:zero-coupon-bonds}. First, let
 \(\tau=\delta(t_0,T)\) be the ACT/365 time to maturity, and define
 \[
 I_1(x)=\frac{1-e^{-x}}{x},\qquad I_2(x)=I_1(x)-e^{-x}.
@@ -301,11 +299,11 @@ J(\theta)
 For each choice of decay rates, we fit the \(\beta\) coefficients
 by linear least squares and record the resulting mean squared
 yield error. We first evaluate this error on a logarithmically
-spaced grid of positive decay rates. We then use several grid
+spaced grid of positive decay rates, and then use several grid
 minima as starting points for local optimization and retain the
 fit with the lowest error.
-Table \ref{tab:ns-nss-calibration} reports the square root of the minimized objective in
-basis points, $10^4\sqrt{J(\hat\theta)}$.
+This table reports the square root of the minimized objective in
+basis points, explicetely: $10^4\sqrt{J(\hat\theta)}$.
 
 \begin{table}[htbp]
   \centering
@@ -326,20 +324,19 @@ basis points, $10^4\sqrt{J(\hat\theta)}$.
   \end{tabular}
 \end{table}
 
-NSS fits the ten yields more closely than NS. The NS fit has a
+It appears that NSS fits the ten yields more closely than NS, and that the NS fit has a
 small decay rate and a negative \(\beta_0\). Since the fitted
-yield converges to \(\beta_0\) at long maturities, this NS
+yield converges to \(\beta_0\) at long maturities, we conclude that this NS
 calibration should be interpreted over the observed maturity range.
 
 \subsection{Repricing with Nelson--Siegel and Svensson}
 \label{subsec:2b}
 
-We evaluate the calibrated discount curves at each instrument's
+We now evaluate the calibrated discount curves at each instrument's
 reset and payment dates and apply the pricing formulas from
 part 1\ref{subsec:1b}. We use ACT/365 to evaluate the model curves
-and ACT/360 for the contractual accrual fractions. We compute
-signed quote errors in basis points before rounding and highlight
-the largest absolute error for each model in bold.
+and ACT/360 for the contractual accrual fractions, and compute
+signed quote errors in basis points before rounding, placed in the following table, where the largest absolute error for each model have been highlighted in bold.
 
 \begin{table}[H]
   \centering
@@ -370,12 +367,12 @@ the largest absolute error for each model in bold.
   \end{tabular}
 \end{table}
 
-The largest NS errors are concentrated among the short-dated
+We therefore notice that he largest NS errors are concentrated among the short-dated
 instruments. Its SR3 Mar-27 quote is too high by \(14.9419\) bp,
 which means its implied futures rate is too low by the same
-amount. NSS improves the fit for 14 of the 15 instruments and
-keeps every absolute quote error below \(0.5\) bp. Its largest
-error is on the 30Y OIS. Both curves were calibrated to
+amount. Then, NSS improves the fit for 14 of the 15 instruments and
+keeps every absolute quote error below \(0.5\) bp, its largest
+error being on the 30Y OIS. Both curves were calibrated to
 zero-coupon yields, so repricing the original instruments checks
 how the fitted discount factors perform across their reset and
 payment dates.
@@ -383,11 +380,11 @@ payment dates.
 \subsection{Comparison of spot and instantaneous forward curves}
 \label{subsec:2c}
 
-We compare the calibrated NS and NSS curves with the log-linear
-bootstrap curve from Figure \ref{fig:bootstrap-curves} on the same daily
+Its the calibrated NS and NSS curves with the log-linear
+bootstrap curve from Figure \ref{fig:bootstrap-curves} that we here compare on the same daily
 ACT/365 grid. For the parametric models, we compute the
 instantaneous forward rate by differentiating the fitted log
-discount factor. With \(\tau=\delta(t_0,T)\), this gives
+discount factor, where with \(\tau=\delta(t_0,T)\), this equates to
 \[
 \widehat f_{\mathrm{NSS}}(t_0,T)
   = \frac{d}{d\tau}\bigl[\tau\widehat y_{\mathrm{NSS}}(\tau)\bigr]
@@ -395,7 +392,7 @@ discount factor. With \(\tau=\delta(t_0,T)\), this gives
     +\beta_2 a_1\tau e^{-a_1\tau}
     +\beta_3 a_2\tau e^{-a_2\tau}.
 \]
-The NS expression consists of the first three terms.
+Note that the NS expression consists of the first three terms.
 
 \begin{figure}[H]
   \centering
@@ -406,14 +403,14 @@ The NS expression consists of the first three terms.
   \label{fig:ns-nss-comparison}
 \end{figure}
 
-The spot curves show a similar overall pattern. They rise
+We see that the spot curves show a similar overall pattern: they rise
 through most of the maturity range and ease slightly at the long
-end. NSS follows the sharp initial rise more closely, consistent
+end, though NSS follows the sharp initial rise more closely, consistent
 with its smaller yield fitting error in part 2\ref{subsec:2a}.
 
-The forward curves show larger differences. The bootstrap forward
+The forward curves however show larger differences. First, the bootstrap forward
 rate is constant within each interpolation interval and jumps at
-the nodes. The NS and NSS forward rates vary smoothly and peak
+the nodes, and the NS and NSS forward rates vary smoothly and peak
 at about 15 and 13 years, respectively, before declining. At
 30 years, the instantaneous forward rate is \(4.2835\%\) for the
 bootstrap, \(3.9411\%\) for NS, and \(4.0227\%\) for NSS. Spot rates
@@ -425,24 +422,23 @@ the log discount curve.
 \label{subsec:2d}
 
 For a new SOFR instrument within the quoted maturity range, we
-would use the exact bootstrap as our primary pricing curve.
-It reproduces the market quotes, so the price is consistent
+would use the exact bootstrap as our primary pricing curve as it reproduces the market quotes, so the price is consistent
 with the instruments available to hedge the position. For cash
 flows between curve nodes, the price depends on the interpolation
-rule. We would compare it with the NSS price to assess that
+rule, so we would compare it with the NSS price to assess that
 dependence.
 
 We would use the NSS curve to compute duration, convexity,
-DV01, and PV01. It combines a close fit to the observed yields
-with a smooth instantaneous forward curve. We would use the
+DV01, and PV01, so it combines a close fit to the observed yields
+with a smooth instantaneous forward curve. We would also use the
 same NSS specification to reprice the position under each rate
-shock. When shocking market quotes, we would recalibrate NSS
+shock, and when shocking market quotes, we would recalibrate NSS
 and check that small changes in the inputs produce stable risk
 estimates.
 
 
 \section{Deterministic-shift extensions}
-AI was used in this section to improve the writing of certain points and to assist in writing certain LaTeX equations.
+
 \subsection{Solving for the Hull-White short rate}\label{subsec:3a}
 
 We measure time in years from the spot date, which we denote by $t=0$. Under the risk-neutral measure $\mathbb{Q}$, following Hull-White extended Vasicek model, which one has the following short-rate dynamics:
@@ -489,7 +485,7 @@ For continuous $b$, we can derive $\phi(t)$'s derivative, which gives us the rel
 =b(t)+\beta\int_0^t e^{\beta(t-s)}b(s)\,ds
         =b(t)+\beta\phi(t).
 \]
-Thus each $b$ determines a unique shift through the integral above. Conversely, for a continuously differentiable shift with $\phi(0)=0$, we can show that $b(t)=\phi'(t)-\beta\phi(t)$. Indeed, adding $d\phi(t)=\phi'(t)\,dt$ to the Vasicek dynamics gives:
+Thus, each $b$ determines a unique shift through the integral above. Conversely, for a continuously differentiable shift with $\phi(0)=0$, we can show that $b(t)=\phi'(t)-\beta\phi(t)$. Indeed, adding $d\phi(t)=\phi'(t)\,dt$ to the Vasicek dynamics gives:
 \[
 d(\tilde r(t)+\phi(t))
   =\bigl(\beta\tilde r(t)+\phi'(t)\bigr)\,dt+\sigma\,dW^*(t)
@@ -498,12 +494,12 @@ d(\tilde r(t)+\phi(t))
 
 \subsection{Zero-coupon bond prices under the shift}\label{subsec:3c}
 
-A zero-coupon bond pays one at maturity $T$. Write $\mathbb{E}^{\mathbb{Q}}_t[\cdot]$ for the risk-neutral expectation conditional on the information available at $t$. For $0\leq t\leq T$, discounting the payoff along each short-rate path gives
+We consider the zero-coupon bond that pays one at maturity $T$, let $\mathbb{E}^{\mathbb{Q}}_t[\cdot]$ denote the risk-neutral expectation conditional on the information available at $t$; so for $0\leq t\leq T$, discounting the payoff along each short-rate path gives
 \[
 P(t,T)=\mathbb{E}^{\mathbb{Q}}_t\!\left[
          \exp\!\left(-\int_t^T r(s)\,ds\right)\right].
 \]
-The integral of $\phi$ over $[t,T]$ is the same on every path. Substituting $r(s)=\tilde r(s)+\phi(s)$ and taking the deterministic factor outside the expectation (as $\phi(t)$ is a deterministic function) gives:
+We use that the integral of $\phi$ over $[t,T]$ is the same on every path, so, substituting $r(s)=\tilde r(s)+\phi(s)$ and taking the deterministic factor outside the expectation (as $\phi(t)$ is a deterministic function) gives:
 \begin{align*}
 P(t,T)
   &=\mathbb{E}^{\mathbb{Q}}_t\!\left[
@@ -557,7 +553,7 @@ Taking the negative derivative with respect to maturity gives
 By part 3\ref{subsec:3d}, the shift that fits the initial forward
 curve is \(\phi(T)=f_0(T)-\tilde f(0,T)\). At the origin, the
 Vasicek instantaneous forward rate equals its initial short rate,
-\(\tilde f(0,0)=\tilde r(0)\). Thus, to impose \(\phi(0)=0\), we set
+\(\tilde f(0,0)=\tilde r(0)\)? Thus, to impose \(\phi(0)=0\), we set
 \[
 \tilde r(0)=f_0(0^+).
 \]
@@ -565,7 +561,7 @@ Vasicek instantaneous forward rate equals its initial short rate,
 Let \(T_1=1/365\) be the first maturity in ACT/365 years,
 corresponding to 20 August 2026. The log of the bootstrapped
 discount factor is linear between the spot node
-\(P_{\mathrm{boot}}(0,0)=1\) and the overnight node. The initial
+\(P_{\mathrm{boot}}(0,0)=1\) and the overnight node, so the initial
 instantaneous forward rate is the negative slope on that segment:
 \[
 f_0(0^+)
@@ -589,7 +585,7 @@ We choose the deterministic shift
   = -\int_0^T f_0(s)\,ds
   = \log P_{\mathrm{boot}}(0,T).
 \]
-Thus the model reproduces the interpolated discount factor at
+Thus, the model reproduces the interpolated discount factor at
 every maturity in the bootstrap domain. Between knots, taking
 the negative maturity derivative gives \(f(0,T)=f_0(T)\).
 At an interior knot, the log discount curve has different
@@ -654,7 +650,7 @@ Consider an SR3 contract with accrual dates \(S<T\), expressed
 as ACT/365 times from spot. Let \(\alpha=\alpha(S,T)\) be its
 ACT/360 accrual fraction and write \(X_U=\int_0^U r(u)\,du\).
 Under continuous compounding, the backward-looking rate
-over \([S,T]\) is \((e^{X_T-X_S}-1)/\alpha\). Its futures rate
+over \([S,T]\) is \((e^{X_T-X_S}-1)/\alpha\), its futures rate
 is the expectation under \(\mathbb Q\), while its forward rate
 is the expectation under the \(T\)-forward measure. In particular,
 \[
@@ -678,23 +674,20 @@ Using the futures and forward expectations above, we obtain
        \bigr]\right) \\
   &= \exp \bigl(
        \operatorname{Cov}^{\mathbb Q}(X_T-X_S,X_T)
-     \bigr).
+     \bigr),
 \end{align*}
-The second equality uses the Gaussian exponential moment formula.
-The mean terms cancel because \((X_T-X_S)-X_T=-X_S\).
-The last equality follows by expanding the variance of
+where the second equality uses the Gaussian exponential moment formula, the mean terms cancel because \((X_T-X_S)-X_T=-X_S\), and the last equality follows by expanding the variance of
 \(X_S=X_T-(X_T-X_S)\).
 
 
 To compute this covariance, define
-\(B(v)=(e^{\beta v}-1)/\beta\). Integrating the stochastic term
+\(B(v)=(e^{\beta v}-1)/\beta\), integrating the stochastic term
 in the short-rate solution from Part 3\ref{subsec:3a} gives
 \[
 X_U-\mathbb E^{\mathbb Q}[X_U]
   = \sigma\int_0^U B(U-u)\,dW^*(u).
 \]
-The deterministic shift does not contribute to the covariance.
-It follows that
+The deterministic shift does not contribute to the covariance, so it follows that
 \[
 \begin{aligned}
 C(S,T)
@@ -709,7 +702,7 @@ F_{\mathrm{fut}}-F
 \]
 
 We use \(\beta=-0.25\), \(\sigma=0.01\), and the log-linear
-discount curve from Part 1\ref{subsec:1d}.
+discount curve from Part 1\ref{subsec:1d}, and get:
 
 \begin{table}[htbp]
   \centering
@@ -727,24 +720,23 @@ discount curve from Part 1\ref{subsec:1d}.
   \end{tabular}
 \end{table}
 
-The first three forwards coincide because their accrual periods
+So, the first three forwards coincide because their accrual periods
 have equal length and lie within the same log-linear segment.
 The positive adjustments increase with maturity, but even the
-largest is below half a basis point. This supports the
+largest is below half a basis point, which therefore supports the
 zero-adjustment approximation used in the Section 1 bootstrap.
 
 \subsection{At-the-money forward strike}
 \label{subsec:4e}
 
-Let \(\delta=1/4\). The cap covers 19 accrual periods
-\([T_{i-1},T_i]\), with \(T_0=0.25\) and \(T_{19}=5\).
-The ATM forward strike is the fixed rate \(\kappa\) that
+Let \(\delta=1/4\), the cap covers 19 accrual periods
+\([T_{i-1},T_i]\), with \(T_0=0.25\) and \(T_{19}=5\), and consider the ATM forward strike as the fixed rate \(\kappa\) that
 makes the corresponding forward-starting swap worth zero
 at time zero.
 
 For the forward-looking rate, the time-zero value of the
 floating coupon \(\delta L(T_{i-1},T_i)\) paid at \(T_i\)
-is \(P(0,T_{i-1})-P(0,T_i)\). The backward-looking coupon
+is \(P(0,T_{i-1})-P(0,T_i)\), and the backward-looking coupon
 has the same value. Indeed,
 \[
 1+\delta R(T_{i-1},T_i)
@@ -752,7 +744,7 @@ has the same value. Indeed,
 \]
 is the value at \(T_i\) of one unit invested at \(T_{i-1}\)
 in the money-market account. This payoff is worth
-\(P(0,T_{i-1})\) at time zero. Subtracting the present
+\(P(0,T_{i-1})\) at time zero, and subtracting the present
 value of one unit paid at \(T_i\) gives the same floating
 coupon value as in the forward-looking case.
 
@@ -765,7 +757,7 @@ value gives the common strike
          {\delta\displaystyle\sum_{i=1}^{19}P(0,T_i)}
   \approx 4.0393\%.
 \]
-We evaluate the discount factors at the quarterly dates \(T_i\)
+Note that we evaluate the discount factors at the quarterly dates \(T_i\)
 by log-linear interpolation of the bootstrapped discount curve.
 
 \subsection{Caplets as bond options}
@@ -936,8 +928,8 @@ each cap price.
 \end{table}
 
 The backward-looking cap is more expensive because its floating
-rate remains exposed to shocks during each accrual period. The
-resulting additional variance increases the value of every caplet.
+rate remains exposed to shocks during each accrual period, it's this
+resulting additional variance which increases the value of every caplet.
 
 \subsection{Black implied volatilities}
 \label{subsec:4h}
@@ -1028,7 +1020,7 @@ from part 4\ref{subsec:4g} satisfies
    \frac{1-e^{-2aS}}{2aS},
 \qquad a=-\beta=0.25.
 \]
-The final factor decreases with \(S\). Mean reversion limits
+Note that the final factor decreases with \(S\), that is mean reversion limits
 the cumulative variance, so the annualized variance falls
 as the reset horizon increases.
 
@@ -1044,12 +1036,12 @@ gives
 which increases with \(S\). At longer maturities, mean reversion
 limits variance growth and the annualized volatility falls.
 The two Black volatilities become closer as the extra quarter
-accounts for a smaller fraction of the expiry. The backward-looking
+accounts for a smaller fraction of the expiry, and the backward-looking
 caplets still have higher prices because their rates are exposed
 to shocks for longer.
 
 The Hull--White parameter \(\sigma=0.01\) is an absolute
-short-rate volatility. A Black implied volatility is a relative
+short-rate volatility, while a Black implied volatility is a relative
 volatility of the quarterly rate, inferred by matching the caplet
 price. For a forward rate \(F\) and a caplet close to the money,
 linearizing \(\log(1+\delta F)\) gives the approximation
@@ -1062,7 +1054,7 @@ linearizing \(\log(1+\delta F)\) gives the approximation
 Since \(v_L\) and \(v_R\) are proportional to \(\sigma^2\),
 increasing \(\sigma\) raises the implied volatilities. The
 conversion to relative rate volatility and the annualization
-horizon explain why the Black volatilities vary by caplet
+horizon explains why the Black volatilities vary by caplet
 even though \(\sigma\) is constant.
 
 \end{document}
